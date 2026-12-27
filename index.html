@@ -231,7 +231,7 @@ body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text
   </div>
   <div class="stitle">📝 英文法トレーニング</div>
   <div class="mgrid">
-    <div class="mcard" onclick="startQuiz('tekigo')"><div class="cnt" id="tc">--問</div><div class="ico">🎯</div><div class="nm">適語選択</div><div class="ds">4択から正解を選ぼう</div></div>
+    <div class="mcard" onclick="startQuiz('tekigo')"><div class="cnt" id="tc">--問</div><div class="ico">🎯</div><div class="nm">適語選択</div><div class="ds">選択肢から正解を選ぼう</div></div>
     <div class="mcard" onclick="startQuiz('gokei')"><div class="cnt" id="gc">--問</div><div class="ico">✏️</div><div class="nm">語形変化</div><div class="ds">正しい形に変えよう</div></div>
     <div class="mcard" onclick="startQuiz('seijoEisaku')"><div class="cnt" id="sc">--問</div><div class="ico">🧩</div><div class="nm">整序英作文</div><div class="ds">正しい順に並べよう</div></div>
     <div class="mcard" onclick="startQuiz('kaiwa')"><div class="cnt" id="kc">--問</div><div class="ico">💬</div><div class="nm">会話文の完成</div><div class="ds">会話を自然につなげよう</div></div>
@@ -2536,6 +2536,10 @@ function answerMatches(q,value){
   if(Array.isArray(q.a))return accepted.some(function(a){return JSON.stringify(a)===JSON.stringify(value)});
   return accepted.some(function(a){return normalizeAnswer(a)===normalizeAnswer(value)});
 }
+function answerResult(q,value){
+  var primary=Array.isArray(q.a)?JSON.stringify(q.a)===JSON.stringify(value):normalizeAnswer(q.a)===normalizeAnswer(value);
+  return primary?'⭕ 正解！':'⭕ 正解（別解）';
+}
 function answerSummary(q,sep){
   return [q.a].concat(q.alt||[]).map(function(a){return Array.isArray(a)?a.join(sep||'・'):a}).join(' / ');
 }
@@ -2752,7 +2756,7 @@ function renderGokei(q){
     else{inp.classList.add('ng');S.streak=0;S.wrong.push(q);SFX.play('wrong');document.getElementById('corr').classList.add('show')}
     inp.disabled=true;sub.disabled=true;
     var rb=document.getElementById('rbanner');
-    if(ok){rb.textContent='⭕ 正解！';rb.className='result-banner show ok-banner'}
+    if(ok){rb.textContent=answerResult(q,v);rb.className='result-banner show ok-banner'}
     else{rb.textContent='❌ 不正解…';rb.className='result-banner show ng-banner'}
     document.getElementById('ebox').classList.add('show');document.getElementById('peekbtn').classList.add('hide');document.getElementById('nbtn').classList.add('show');updStats();
   }
@@ -2791,7 +2795,7 @@ function renderSeijo(q){
     else{sl.classList.add('ng');S.streak=0;S.wrong.push(q);SFX.play('wrong');document.getElementById('corr').classList.add('show')}
     document.getElementById('chkb').disabled=true;
     var rb=document.getElementById('rbanner');
-    if(ok){rb.textContent='⭕ 正解！';rb.className='result-banner show ok-banner'}
+    if(ok){rb.textContent=answerResult(q,ua);rb.className='result-banner show ok-banner'}
     else{rb.textContent='❌ 不正解…';rb.className='result-banner show ng-banner'}
     document.getElementById('ebox').classList.add('show');document.getElementById('peekbtn').classList.add('hide');document.getElementById('nbtn').classList.add('show');updStats();
   });
@@ -2874,7 +2878,7 @@ function renderKaiwa(q){
     else{S.streak=0;S.wrong.push(q);SFX.play('wrong');document.querySelectorAll('#csvs .cslot').forEach(s=>s.style.borderColor='var(--ng)');document.getElementById('corr').classList.add('show')}
     document.getElementById('chkc').disabled=true;
     var rb=document.getElementById('rbanner');
-    if(ok){rb.textContent='⭕ 正解！';rb.className='result-banner show ok-banner'}
+    if(ok){rb.textContent=answerResult(q,ua);rb.className='result-banner show ok-banner'}
     else{rb.textContent='❌ 不正解…';rb.className='result-banner show ng-banner'}
     document.getElementById('ebox').classList.add('show');document.getElementById('peekbtn').classList.add('hide');document.getElementById('nbtn').classList.add('show');updStats();
   });
